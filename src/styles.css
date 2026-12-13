@@ -1164,3 +1164,37 @@ h1 {
     width: 100%;
   }
 }
+
+
+/* ARM START / Tickmill account: genuine, privacy-sanitized video frames.
+   The assets remain portrait-oriented, fit the mobile viewport and never overflow. */
+.doc-page-tickmill-account .screenshot-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 100%;
+  align-items: start;
+  gap: 16px;
+}
+.doc-page-tickmill-account .screenshot-card {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+.doc-page-tickmill-account .screenshot-card img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+@media (max-width: 840px) {
+  .doc-page-tickmill-account .screenshot-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  .doc-page-tickmill-account .screenshot-card {
+    padding: 0;
+  }
+}

@@ -14,6 +14,9 @@ import reg14 from "./assets/instruction/reg14.png";
 import reg15 from "./assets/instruction/reg15.png";
 import reg16 from "./assets/instruction/reg16.png";
 import reg17 from "./assets/instruction/reg17.png";
+import tickmillSettings20261213 from "./assets/instruction/tickmill-settings-20261213.webp";
+import tickmillPasswordRules20261213 from "./assets/instruction/tickmill-password-rules-20261213.webp";
+import tickmillSuccess20261213 from "./assets/instruction/tickmill-success-20261213.webp";
 
 export const imageMap = {
   reg02,
@@ -32,4 +35,7 @@ export const imageMap = {
   reg15,
   reg16,
   reg17,
+  tickmillSettings20261213,
+  tickmillPasswordRules20261213,
+  tickmillSuccess20261213,
 };
