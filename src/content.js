@@ -446,8 +446,9 @@ export const guideSections = [
       },
     ],
     images: [
-      { src: "reg11", caption: "Переход к разделу торговых счетов Tickmill." },
-      { src: "reg12", caption: "Иллюстрация настроек счёта. При открытии теперь дополнительно требуется самостоятельно задать пароль." },
+      { src: "tickmillSettings20261213", caption: "Настоящий экран Tickmill: MT5, USD, Raw и плечо 1:100." },
+      { src: "tickmillPasswordRules20261213", caption: "Настоящий экран Tickmill: требования к паролю выполнены, кнопка «Подтвердить» доступна." },
+      { src: "tickmillSuccess20261213", caption: "Настоящий экран Tickmill: торговый счёт создан. Личные данные скрыты." },
     ],
   },
   {

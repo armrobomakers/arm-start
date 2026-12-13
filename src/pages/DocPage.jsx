@@ -72,7 +72,7 @@ export function DocPage({ slug }) {
   }, [section]);
 
   return (
-    <main className={`doc-page${isOverview ? " doc-page-indicator" : ""}`}>
+    <main className={`doc-page${isOverview ? " doc-page-indicator" : ""}${section.slug === "tickmill-account" ? " doc-page-tickmill-account" : ""}`}>
       {isOverview ? (
         <header className="arm-indicator-page-header">
           <h1 id="arm-indicator-title">ИНДИКАТОР ИНВЕСТОРА</h1>

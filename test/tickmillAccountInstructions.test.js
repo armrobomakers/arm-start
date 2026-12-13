@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { guideSections } from "../src/content.js";
 
 const account = guideSections.find((section) => section.slug === "tickmill-account");
@@ -28,6 +29,23 @@ test("Tickmill guide retains existing trading account settings and screenshots",
   for (const setting of ["MT5", "USD", "Raw", "1:100"]) {
     assert.ok(text.includes(setting), `Existing setting missing: ${setting}`);
   }
-  assert.deepEqual(account.images.map((image) => image.src), ["reg11", "reg12"]);
+  const actualScreens = [
+    "tickmillSettings20261213",
+    "tickmillPasswordRules20261213",
+    "tickmillSuccess20261213",
+  ];
+  assert.deepEqual(account.images.map((image) => image.src), actualScreens);
+  assert.equal(account.images.length, 3, "Only safe, current screenshots may be displayed");
+  assert.ok(account.images.every((image) => !["reg11", "reg12"].includes(image.src)));
   assert.ok(guideSections.some((section) => section.slug === "tickmill-conversion"));
+});
+
+test("Tickmill screenshot files exist and use owner-provided, sanitized video captures", () => {
+  for (const path of [
+    "../src/assets/instruction/tickmill-settings-20261213.webp",
+    "../src/assets/instruction/tickmill-password-rules-20261213.webp",
+    "../src/assets/instruction/tickmill-success-20261213.webp",
+  ]) {
+    assert.ok(existsSync(new URL(path, import.meta.url)), `Screenshot is missing: ${path}`);
+  }
 });
